@@ -1,0 +1,105 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import {
+  READABLE_WASM_SHA256,
+  READABLE_WASM_SIZE,
+  SQL_WASM_SHA256,
+  SQL_WASM_SIZE,
+} from '@/lib/wasm-bytes.generated';
+---
+
+<BaseLayout
+  title="Open Source — Readable"
+  description="Readable Core is free forever under the Apache 2.0 License on GitHub."
+>
+  <div class="relative isolate">
+    <div class="pointer-events-none select-none absolute inset-x-0 -top-20 h-[400px] -z-10 overflow-hidden">
+      <img
+        src="/images/scenic-ocean.jpg"
+        alt="Calm ocean horizon in morning mist"
+        loading="eager"
+        decoding="async"
+        class="h-full w-full object-cover object-center opacity-28"
+      />
+      <div class="absolute inset-0 bg-gradient-to-b from-[#07090d]/35 via-[#07090d]/75 to-[#07090d]"></div>
+    </div>
+
+    <div class="mx-auto max-w-4xl px-6 sm:px-8 pt-12 pb-16 divide-y divide-white/[0.08]">
+      <header class="pb-12 space-y-3">
+        <p class="font-mono text-xs text-slate-400">Apache 2.0 License</p>
+        <h1 class="text-2xl sm:text-3xl font-semibold tracking-tight text-white">
+          Free forever. Open on GitHub.
+        </h1>
+        <p class="text-[15px] text-slate-300 max-w-2xl leading-relaxed">
+          Readable Core costs $0 with no accounts, no tracking, and no limits. Upcoming commercial tools for enterprise security teams fund ongoing maintenance while keeping Readable Core open for everyone.
+        </p>
+      </header>
+
+      <section class="py-12 grid gap-12 md:grid-cols-2">
+        <div class="space-y-5">
+          <div class="flex items-baseline justify-between">
+            <h2 class="text-base font-medium text-white">Readable Core</h2>
+            <span class="font-mono text-sm text-white">$0 forever</span>
+          </div>
+          <ul class="space-y-2.5 text-sm text-slate-400">
+            <li>All 9 bidirectional Rust WebAssembly blocks</li>
+            <li>Up to 8 GB local files, folders, and .zip extraction</li>
+            <li>Workbench &amp; Live Assembly Playground</li>
+            <li>.json and .toml Import / Export</li>
+            <li>Source published on GitHub under Apache 2.0</li>
+          </ul>
+          <div class="pt-2 flex flex-wrap gap-3">
+            <a href="/main" class="btn-primary h-10 px-5 text-sm">Open Workbench</a>
+            <a
+              href="https://github.com/prayan712013-max/Readable"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-glass h-10 px-5 text-sm"
+            >
+              GitHub Repository ↗
+            </a>
+          </div>
+        </div>
+
+        <div class="space-y-3">
+          <div class="flex items-baseline justify-between">
+            <h2 class="text-base font-medium text-white">Upcoming Team Suite</h2>
+            <span class="font-mono text-xs text-slate-500">Planned</span>
+          </div>
+          <p class="text-sm text-slate-400 leading-relaxed">
+            Readable Core will never add paywalls or login screens. Separate commercial products — signed air-gapped team bundles, protocol dissectors, and CLI runners — are planned to sustain development.
+          </p>
+        </div>
+      </section>
+
+      <section id="verification" class="offscreen-section scroll-mt-24 pt-12 space-y-6">
+        <div class="space-y-1.5">
+          <h2 class="text-lg font-medium text-white">Cryptographic Verification</h2>
+          <p class="text-sm text-slate-400">
+            Verify your copy against <a href="https://github.com/prayan712013-max/Readable" target="_blank" rel="noopener noreferrer" class="text-white underline underline-offset-4 decoration-white/30 hover:decoration-white">github.com/prayan712013-max/Readable</a>.
+          </p>
+        </div>
+
+        <div class="space-y-4 font-mono text-xs">
+          <div class="space-y-1">
+            <div class="text-slate-400">
+              <span class="text-white">public/wasm/readable_wasm_bg.wasm</span> · {READABLE_WASM_SIZE.toLocaleString()} B
+            </div>
+            <div class="text-slate-300 break-all">{READABLE_WASM_SHA256}</div>
+          </div>
+
+          <div class="space-y-1">
+            <div class="text-slate-400">
+              <span class="text-white">sql-wasm.wasm (local SQLite)</span> · {SQL_WASM_SIZE.toLocaleString()} B
+            </div>
+            <div class="text-slate-300 break-all">{SQL_WASM_SHA256}</div>
+          </div>
+        </div>
+
+        <pre class="pt-2 font-mono text-xs text-slate-400 overflow-x-auto leading-relaxed"><code>git clone https://github.com/prayan712013-max/Readable.git
+cd Readable && ./run.sh wasm
+shasum -a 256 public/wasm/readable_wasm_bg.wasm</code></pre>
+      </section>
+    </div>
+  </div>
+</BaseLayout>

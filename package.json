@@ -1,0 +1,31 @@
+{
+  "name": "readable",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Zero-server, 100% client-side cryptographic & data transformation workbench powered by Astro, Rust WASM, OPFS, and Drizzle ORM.",
+  "license": "Apache-2.0",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check && tsc --noEmit",
+    "wasm:build": "wasm-pack build src-wasm --target web --release --out-dir ../public/wasm"
+  },
+  "dependencies": {
+    "@lucide/astro": "^1.0.0",
+    "astro": "^5.5.0",
+    "clsx": "^2.1.1",
+    "drizzle-orm": "^0.41.0",
+    "motion": "^12.4.0",
+    "sql.js": "^1.13.0",
+    "tailwind-merge": "^3.0.2",
+    "tailwind-variants": "^1.0.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.0.9",
+    "@types/sql.js": "^1.4.9",
+    "tailwindcss": "^4.0.9",
+    "typescript": "^5.8.2"
+  }
+}

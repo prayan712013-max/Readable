@@ -1,0 +1,14 @@
+{
+  "version": "1.0.0",
+  "license": "Apache-2.0",
+  "artifacts": {
+    "readable_wasm_bg.wasm": {
+      "sha256": "49ac89f633b02852fd9505da5401c1d19772b7fd461a6b6e9a02f4bedcc434d7",
+      "bytes": 111358
+    },
+    "sql-wasm.wasm": {
+      "sha256": "6918fd54c1192011b85af0365a819411285bb5579b9ae6a7308778a1750a2765",
+      "bytes": 688280
+    }
+  }
+}

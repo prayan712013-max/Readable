@@ -1,0 +1,150 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { OPERATOR_DEFINITIONS } from '@/lib/core';
+import { READABLE_WASM_SHA256, READABLE_WASM_SIZE } from '@/lib/wasm-bytes.generated';
+
+const toc = [
+  { id: 'basics', label: 'How It Works' },
+  { id: 'blocks', label: 'All 9 Blocks' },
+  { id: 'playground-io', label: 'Playground & Export' },
+  { id: 'large-files', label: 'Large Files' },
+  { id: 'verification', label: 'Verify Checksum' },
+] as const;
+---
+
+<BaseLayout
+  title="Guide — Readable"
+  description="Plain-language guide to Readable blocks, live Playground assemblies, .json/.toml exports, and large files."
+>
+  <div class="relative isolate">
+    <div class="pointer-events-none select-none absolute inset-x-0 -top-20 h-[340px] -z-10 overflow-hidden">
+      <img
+        src="/images/scenic-alpine.jpg"
+        alt=""
+        loading="eager"
+        decoding="async"
+        class="h-full w-full object-cover object-center opacity-20"
+      />
+      <div class="absolute inset-0 bg-gradient-to-b from-[#07090d]/40 via-[#07090d]/80 to-[#07090d]"></div>
+    </div>
+
+    <div class="mx-auto w-full max-w-5xl px-6 sm:px-8 pt-12 pb-16 grid gap-12 lg:grid-cols-[190px_minmax(0,1fr)] items-start">
+      <aside class="lg:sticky lg:top-24 space-y-4">
+        <input
+          id="docs-search-input"
+          type="search"
+          placeholder="Search… (/)"
+          class="w-full rounded-full bg-white/[0.05] border border-white/10 px-3.5 py-1.5 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-white/25"
+        />
+        <div id="docs-search-count" class="font-mono text-[11px] text-slate-500 px-2"></div>
+
+        <nav aria-label="Contents" class="space-y-1">
+          {toc.map((item) => (
+            <a
+              href={`#${item.id}`}
+              class="block rounded-full px-3 py-1.5 text-xs text-slate-400 hover:text-white hover:bg-white/[0.05] transition-colors"
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
+      </aside>
+
+      <article class="divide-y divide-white/[0.08] min-w-0">
+        <header class="pb-10 space-y-2.5">
+          <h1 class="text-2xl sm:text-3xl font-semibold tracking-tight text-white">Guide</h1>
+          <p class="text-[15px] text-slate-300 max-w-xl leading-relaxed">
+            Everything in Readable runs locally inside your browser tab. Your text and files are never uploaded anywhere.
+          </p>
+        </header>
+
+        <section
+          id="basics"
+          data-doc-searchable="how it works basics arrows right encode left decode passthrough zero blocks slider hold drag"
+          class="scroll-mt-24 py-10 space-y-4"
+        >
+          <h2 class="text-lg font-medium text-white">How It Works</h2>
+          <p class="text-[15px] text-slate-300 leading-relaxed max-w-2xl">
+            In the <a href="/main" class="text-white underline underline-offset-4 decoration-white/30 hover:decoration-white">Workbench</a>, data flows from left to right:
+            paste text (or drop a file) in <strong class="text-white font-medium">Input</strong>, drag or click blocks into your <strong class="text-white font-medium">Stack</strong>, and read the result in <strong class="text-white font-medium">Output</strong>.
+          </p>
+          <ul class="space-y-2 text-sm text-slate-400 pt-1">
+            <li><strong class="text-slate-200 font-mono">→</strong> encodes plain text into that block's format.</li>
+            <li><strong class="text-slate-200 font-mono">←</strong> decodes it back into readable text. Tap the glass switch, or press, hold, and slide it.</li>
+            <li><strong class="text-slate-200 font-medium">0 blocks</strong> passes your input straight through unchanged.</li>
+          </ul>
+        </section>
+
+        <section
+          id="blocks"
+          data-doc-searchable="all 9 blocks base64 base32 base58 base62 base85 hex hexdump hex content binary"
+          class="offscreen-section scroll-mt-24 py-10 space-y-6"
+        >
+          <h2 class="text-lg font-medium text-white">All 9 Blocks</h2>
+          <div class="divide-y divide-white/[0.06]">
+            {OPERATOR_DEFINITIONS.map((op) => (
+              <div
+                data-doc-searchable={`${op.name} ${op.shortCode} ${op.description}`}
+                class="py-5 first:pt-0 last:pb-0 space-y-1.5"
+              >
+                <div class="flex items-baseline gap-2.5">
+                  <h3 class="text-sm font-medium text-white">{op.name}</h3>
+                  <span class="font-mono text-[11px] text-slate-500">{op.shortCode}</span>
+                </div>
+                <p class="text-sm text-slate-400 leading-relaxed max-w-2xl">
+                  {op.description}
+                </p>
+                <p class="font-mono text-xs text-slate-300 break-all pt-0.5">
+                  <span class="text-slate-500">{op.sampleInput} →</span> {op.sampleEncoded}
+                </p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section
+          id="playground-io"
+          data-doc-searchable="playground live assembly chain wire import export json toml move to workbench"
+          class="offscreen-section scroll-mt-24 py-10 space-y-4"
+        >
+          <h2 class="text-lg font-medium text-white">Playground &amp; Portable Files</h2>
+          <p class="text-[15px] text-slate-400 leading-relaxed max-w-2xl">
+            The <a href="/playground" class="text-white underline underline-offset-4 decoration-white/30 hover:decoration-white">Playground</a> is an open canvas where data flows live between nodes:
+          </p>
+          <ul class="space-y-2.5 text-sm text-slate-400 max-w-2xl">
+            <li><strong class="text-slate-200 font-medium">Drag wires:</strong> Pull a wire from the white dot on the right of any Input or Stack onto another Stack to chain them live.</li>
+            <li><strong class="text-slate-200 font-medium">Export &amp; Import:</strong> Save any setup as a <code class="font-mono text-xs text-slate-200">.json</code> or <code class="font-mono text-xs text-slate-200">.toml</code> file and load it back anytime.</li>
+            <li><strong class="text-slate-200 font-medium">Move to Workbench:</strong> Click <span class="text-slate-200">Move to Workbench →</span> to bring your Playground flow straight into the 4-pane Workbench.</li>
+          </ul>
+        </section>
+
+        <section
+          id="large-files"
+          data-doc-searchable="large files 8 gb zip folders opfs"
+          class="offscreen-section scroll-mt-24 py-10 space-y-3"
+        >
+          <h2 class="text-lg font-medium text-white">Large Files (Up to 8 GB)</h2>
+          <p class="text-[15px] text-slate-400 leading-relaxed max-w-2xl">
+            Drop a <code class="font-mono text-xs text-slate-200">.txt</code> file or <code class="font-mono text-xs text-slate-200">.zip</code> archive directly onto the Input pane, or use the <strong class="text-slate-200 font-medium">Files</strong> tab to upload folders.
+            Readable streams them in chunks through browser-private disk storage (OPFS) on background threads so large files never freeze your screen.
+          </p>
+        </section>
+
+        <section
+          id="verification"
+          data-doc-searchable="verify checksum sha-256 wasm"
+          class="offscreen-section scroll-mt-24 pt-10 space-y-3"
+        >
+          <h2 class="text-lg font-medium text-white">Verify Checksum</h2>
+          <p class="text-sm text-slate-400">
+            Confirm the compiled Rust WebAssembly binary matches the open-source release:
+          </p>
+          <pre class="pt-2 font-mono text-xs text-slate-300 overflow-x-auto leading-relaxed"><code>shasum -a 256 public/wasm/readable_wasm_bg.wasm
+{READABLE_WASM_SHA256}  ({READABLE_WASM_SIZE.toLocaleString()} bytes)</code></pre>
+        </section>
+      </article>
+    </div>
+  </div>
+
+  <script src="../scripts/pages.ts"></script>
+</BaseLayout>

@@ -1,0 +1,167 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Playground — Readable"
+  description="Empty freeform live assembly grid for building, exporting, and testing horizontal cryptographic stacks."
+  compactNav={true}
+  hideFooter={true}
+>
+  <div class="relative flex-1 spatial-grid overflow-hidden select-none min-h-[calc(100vh-2.75rem)]">
+    <div class="absolute top-4 left-1/2 -translate-x-1/2 z-30 flex flex-wrap items-center justify-center gap-1 rounded-full glass-bar px-2.5 py-1.5 max-w-[96vw]">
+      <button
+        id="pg-add-input"
+        type="button"
+        class="rounded-full bg-white/[0.08] hover:bg-white/[0.14] border border-white/15 px-3.5 py-1 text-xs font-medium text-white transition-colors cursor-pointer"
+      >
+        + Input
+      </button>
+      <button
+        id="pg-add-stack"
+        type="button"
+        class="rounded-full bg-slate-100 hover:bg-white text-slate-950 px-3.5 py-1 text-xs font-medium transition-colors cursor-pointer"
+      >
+        + Stack
+      </button>
+      <button
+        id="pg-toggle-ops"
+        type="button"
+        class="rounded-full hover:bg-white/[0.08] px-3 py-1 text-xs text-slate-300 hover:text-white cursor-pointer transition-colors"
+      >
+        Blocks
+      </button>
+      <button
+        id="pg-toggle-io"
+        type="button"
+        class="rounded-full hover:bg-white/[0.08] px-3 py-1 text-xs text-slate-300 hover:text-white cursor-pointer transition-colors"
+      >
+        Import / Export
+      </button>
+      <button
+        id="pg-toggle-layouts"
+        type="button"
+        class="rounded-full hover:bg-white/[0.08] px-3 py-1 text-xs text-slate-300 hover:text-white cursor-pointer transition-colors"
+      >
+        Saved
+      </button>
+
+      <span class="h-3.5 w-px bg-white/12 mx-1"></span>
+
+      <button
+        id="pg-move-workbench"
+        type="button"
+        class="rounded-full bg-white/[0.08] hover:bg-white/[0.14] border border-white/15 px-3 py-1 text-xs font-medium text-white transition-colors cursor-pointer"
+      >
+        Move to Workbench →
+      </button>
+
+      <span class="h-3.5 w-px bg-white/12 mx-1"></span>
+
+      <button id="pg-zoom-out" type="button" class="px-2 py-0.5 text-xs text-slate-400 hover:text-white cursor-pointer">−</button>
+      <button id="pg-zoom-reset" type="button" class="px-1.5 py-0.5 font-mono text-[11px] text-slate-300 hover:text-white cursor-pointer tabular-nums">
+        <span id="pg-zoom-label">100%</span>
+      </button>
+      <button id="pg-zoom-in" type="button" class="px-2 py-0.5 text-xs text-slate-400 hover:text-white cursor-pointer">+</button>
+
+      <span class="h-3.5 w-px bg-white/12 mx-1"></span>
+
+      <button
+        id="pg-clear-grid"
+        type="button"
+        class="rounded-full hover:bg-white/[0.08] px-2.5 py-1 text-xs text-slate-400 hover:text-white cursor-pointer transition-colors"
+      >
+        Clear
+      </button>
+    </div>
+
+    <div
+      id="pg-toast"
+      class="pointer-events-none hidden absolute bottom-5 left-1/2 -translate-x-1/2 z-30 rounded-full glass-popover px-4 py-1.5 text-xs text-slate-200"
+    ></div>
+
+    <div
+      id="pg-ops-popover"
+      data-popover
+      class="hidden absolute top-16 left-1/2 -translate-x-1/2 z-30 w-[330px] rounded-2xl glass-popover p-3 space-y-2"
+    >
+      <div class="text-[11px] text-slate-400 px-1">
+        Drag onto any Stack, or click to append
+      </div>
+      <div id="pg-ops-list" class="grid grid-cols-2 gap-1.5"></div>
+    </div>
+
+    <div
+      id="pg-io-popover"
+      data-popover
+      class="hidden absolute top-16 left-1/2 -translate-x-1/2 z-30 w-[300px] rounded-2xl glass-popover p-4 space-y-3"
+    >
+      <div class="text-xs font-medium text-white">Export or Import Assembly</div>
+      <div class="grid grid-cols-2 gap-2">
+        <button
+          id="pg-export-json"
+          type="button"
+          class="rounded-xl bg-white/[0.08] hover:bg-white/[0.14] border border-white/15 py-2 text-xs font-medium text-white transition-colors cursor-pointer"
+        >
+          Export .json
+        </button>
+        <button
+          id="pg-export-toml"
+          type="button"
+          class="rounded-xl bg-white/[0.08] hover:bg-white/[0.14] border border-white/15 py-2 text-xs font-medium text-white transition-colors cursor-pointer"
+        >
+          Export .toml
+        </button>
+      </div>
+      <button
+        id="pg-import-btn"
+        type="button"
+        class="w-full rounded-xl bg-slate-100 hover:bg-white text-slate-950 py-2 text-xs font-medium transition-colors cursor-pointer"
+      >
+        Import .json or .toml…
+      </button>
+      <input id="pg-import-file" type="file" accept=".json,.toml" class="hidden" />
+    </div>
+
+    <div
+      id="pg-layouts-popover"
+      data-popover
+      class="hidden absolute top-16 left-1/2 -translate-x-1/2 z-30 w-[290px] rounded-2xl glass-popover p-3 space-y-2.5"
+    >
+      <div class="flex gap-1.5">
+        <input
+          id="pg-layout-name"
+          type="text"
+          placeholder="Assembly name…"
+          class="flex-1 min-w-0 rounded-lg bg-white/[0.05] border border-white/10 px-2.5 py-1.5 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-white/25"
+        />
+        <button
+          id="pg-save-layout"
+          type="button"
+          class="rounded-lg bg-slate-100 hover:bg-white text-slate-950 px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer"
+        >
+          Save
+        </button>
+      </div>
+      <div id="pg-layouts-list" class="max-h-48 fast-scroll space-y-1"></div>
+    </div>
+
+    <div
+      id="pg-empty-hint"
+      class="pointer-events-none absolute inset-0 flex items-center justify-center z-10"
+    >
+      <p class="text-xs text-slate-500">
+        Empty canvas — add <span class="text-slate-300">+ Input</span> or <span class="text-slate-300">+ Stack</span> above
+      </p>
+    </div>
+
+    <div id="pg-viewport" class="h-full w-full min-h-[calc(100vh-2.75rem)] cursor-grab touch-none">
+      <div id="pg-world" class="relative origin-top-left will-change-transform" style="width: 4800px; height: 3400px;">
+        <svg id="pg-wires" class="pointer-events-none absolute inset-0 h-full w-full overflow-visible"></svg>
+        <div id="pg-nodes" class="relative"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../scripts/studio.ts"></script>
+</BaseLayout>

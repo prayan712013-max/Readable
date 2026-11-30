@@ -1,0 +1,210 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Workbench — Readable"
+  description="Horizontal client-side cryptographic workbench."
+  compactNav={true}
+  hideFooter={true}
+>
+  <div class="flex-1 grid grid-cols-1 lg:grid-cols-[216px_minmax(0,1fr)_316px_minmax(0,1fr)] divide-y lg:divide-y-0 lg:divide-x divide-white/[0.07] lg:h-[calc(100vh-2.75rem)] lg:overflow-hidden">
+    <aside class="flex flex-col min-h-0 bg-white/[0.01]">
+      <div class="h-10 px-3 border-b border-white/[0.07] flex items-center gap-1">
+        <button
+          id="wb-tab-ops"
+          type="button"
+          class="rounded-full px-2.5 py-1 text-xs font-medium bg-white/[0.11] text-white cursor-pointer transition-colors"
+        >
+          Blocks
+        </button>
+        <button
+          id="wb-tab-files"
+          type="button"
+          class="rounded-full px-2.5 py-1 text-xs text-slate-400 hover:text-white cursor-pointer transition-colors"
+        >
+          Files
+        </button>
+        <button
+          id="wb-tab-saved"
+          type="button"
+          class="rounded-full px-2.5 py-1 text-xs text-slate-400 hover:text-white cursor-pointer transition-colors"
+        >
+          Saved
+        </button>
+      </div>
+
+      <div id="wb-panel-ops" class="flex-1 flex flex-col min-h-0 p-2.5 gap-2">
+        <input
+          id="wb-op-filter"
+          type="search"
+          placeholder="Filter blocks…"
+          class="w-full rounded-lg bg-white/[0.04] border border-white/[0.08] px-2.5 py-1.5 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-white/25"
+        />
+        <div id="wb-ops-list" class="flex-1 space-y-0.5 fast-scroll select-none"></div>
+      </div>
+
+      <div id="wb-panel-files" class="hidden flex-1 flex flex-col min-h-0 p-3 gap-3">
+        <div class="grid grid-cols-2 gap-1.5">
+          <button
+            id="wb-rail-file"
+            type="button"
+            class="rounded-full bg-white/[0.06] hover:bg-white/[0.11] border border-white/10 py-1.5 text-xs font-medium text-slate-200 transition-colors cursor-pointer"
+          >
+            + File / .zip
+          </button>
+          <button
+            id="wb-rail-folder"
+            type="button"
+            class="rounded-full bg-white/[0.06] hover:bg-white/[0.11] border border-white/10 py-1.5 text-xs font-medium text-slate-200 transition-colors cursor-pointer"
+          >
+            + Folder
+          </button>
+        </div>
+
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between text-[11px] text-slate-500">
+            <span>OPFS</span>
+            <span id="wb-opfs-meter-label" class="font-mono tabular-nums">0 B / 8 GB</span>
+          </div>
+          <div class="h-1 w-full rounded-full bg-white/[0.08] overflow-hidden">
+            <div id="wb-opfs-meter-fill" class="h-full bg-white/70 rounded-full transition-[width]" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div id="wb-opfs-tree" class="flex-1 fast-scroll space-y-0.5"></div>
+
+        <button
+          id="wb-clear-opfs"
+          type="button"
+          class="text-[11px] text-slate-500 hover:text-white self-end cursor-pointer"
+        >
+          Clear OPFS
+        </button>
+      </div>
+
+      <div id="wb-panel-saved" class="hidden flex-1 flex flex-col min-h-0 p-3 gap-3">
+        <div class="flex gap-1.5">
+          <input
+            id="wb-save-name"
+            type="text"
+            placeholder="Name…"
+            class="flex-1 min-w-0 rounded-lg bg-white/[0.04] border border-white/[0.08] px-2.5 py-1.5 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-white/25"
+          />
+          <button
+            id="wb-save-btn"
+            type="button"
+            class="rounded-lg bg-slate-100 hover:bg-white text-slate-950 px-3 py-1.5 text-xs font-medium cursor-pointer transition-colors"
+          >
+            Save
+          </button>
+        </div>
+
+        <div class="grid grid-cols-3 gap-1">
+          <button
+            id="wb-export-json"
+            type="button"
+            class="rounded-full bg-white/[0.06] hover:bg-white/[0.11] border border-white/10 py-1 text-[11px] text-slate-300 cursor-pointer"
+          >
+            .json ↓
+          </button>
+          <button
+            id="wb-export-toml"
+            type="button"
+            class="rounded-full bg-white/[0.06] hover:bg-white/[0.11] border border-white/10 py-1 text-[11px] text-slate-300 cursor-pointer"
+          >
+            .toml ↓
+          </button>
+          <button
+            id="wb-import-design"
+            type="button"
+            class="rounded-full bg-white/[0.06] hover:bg-white/[0.11] border border-white/10 py-1 text-[11px] text-white cursor-pointer"
+          >
+            Import ↑
+          </button>
+        </div>
+
+        <div id="wb-saved-list" class="flex-1 fast-scroll space-y-1"></div>
+      </div>
+
+      <input id="wb-file-input" type="file" multiple class="hidden" />
+      <input id="wb-folder-input" type="file" webkitdirectory multiple class="hidden" />
+      <input id="wb-design-input" type="file" accept=".json,.toml" class="hidden" />
+    </aside>
+
+    <section id="wb-input-section" class="flex flex-col min-h-[220px] lg:min-h-0 transition-colors">
+      <div class="h-10 px-4 border-b border-white/[0.07] flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <h1 class="text-xs font-medium text-slate-300">Input</h1>
+          <span id="wb-input-bytes" class="font-mono text-[11px] text-slate-500 tabular-nums">0 B</span>
+          <span id="wb-notice" class="text-[11px] text-slate-300 truncate"></span>
+        </div>
+        <div class="flex items-center gap-2.5 shrink-0">
+          <button
+            id="wb-open-file"
+            type="button"
+            class="text-[11px] text-slate-400 hover:text-white cursor-pointer transition-colors"
+          >
+            Open file
+          </button>
+          <button
+            id="wb-clear-input"
+            type="button"
+            class="text-[11px] text-slate-500 hover:text-white cursor-pointer transition-colors"
+          >
+            Clear
+          </button>
+        </div>
+      </div>
+
+      <div
+        id="wb-opfs-banner"
+        class="hidden flex-1 p-5 flex flex-col items-start justify-between"
+      >
+        <div class="space-y-1">
+          <span class="text-[11px] text-slate-400">OPFS File Stream</span>
+          <div id="wb-opfs-path" class="font-mono text-sm text-white break-all"></div>
+          <div id="wb-opfs-size" class="font-mono text-xs text-slate-500"></div>
+        </div>
+        <button
+          id="wb-switch-text"
+          type="button"
+          class="rounded-full bg-white/[0.08] hover:bg-white/[0.14] border border-white/15 px-3.5 py-1.5 text-xs text-white cursor-pointer transition-colors"
+        >
+          Switch to text input
+        </button>
+      </div>
+
+      <div id="wb-text-wrap" class="flex-1 flex flex-col min-h-0 p-4">
+        <textarea
+          id="wb-input-text"
+          spellcheck="false"
+          placeholder="Type, paste, or drop a file here…"
+          class="flex-1 w-full resize-none bg-transparent font-mono text-[13px] leading-relaxed text-slate-100 placeholder:text-slate-600 focus:outline-none fast-scroll"
+        ></textarea>
+      </div>
+    </section>
+
+    <section id="wb-stack-section" class="flex flex-col min-h-[200px] lg:min-h-0 bg-white/[0.01] transition-colors">
+      <div class="h-10 px-3 border-b border-white/[0.07] flex items-center justify-between gap-2">
+        <div id="wb-stack-tabs" class="flex items-center gap-1 overflow-x-auto min-w-0"></div>
+        <button
+          id="wb-add-stack"
+          type="button"
+          title="Add parallel stack"
+          class="rounded-full px-2.5 py-0.5 text-xs text-slate-300 hover:text-white hover:bg-white/[0.08] cursor-pointer shrink-0 transition-colors"
+        >
+          + Stack
+        </button>
+      </div>
+
+      <div id="wb-stacks-host" class="flex-1 p-3 flex flex-col gap-2 fast-scroll"></div>
+    </section>
+
+    <section class="flex flex-col min-h-[220px] lg:min-h-0">
+      <div id="wb-outputs-host" class="flex-1 flex flex-col divide-y divide-white/[0.07] fast-scroll"></div>
+    </section>
+  </div>
+
+  <script src="../scripts/studio.ts"></script>
+</BaseLayout>

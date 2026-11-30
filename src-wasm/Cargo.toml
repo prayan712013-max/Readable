@@ -1,0 +1,19 @@
+[package]
+name = "readable-wasm"
+version = "1.0.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "Readable WebAssembly codec and streaming ZIP engine"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+wasm-bindgen = "0.2"
+flate2 = { version = "1", default-features = false, features = ["rust_backend"] }
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"

@@ -1,0 +1,151 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { OPERATOR_DEFINITIONS } from '@/lib/core';
+import { ArrowRight } from '@lucide/astro';
+---
+
+<BaseLayout title="Readable — Local Cryptographic Workbench">
+  <div class="relative isolate">
+    <div class="pointer-events-none select-none absolute inset-x-0 -top-20 h-[620px] -z-10 overflow-hidden">
+      <img
+        src="/images/scenic-alpine.jpg"
+        alt="Alpine lake at morning light"
+        loading="eager"
+        decoding="async"
+        class="h-full w-full object-cover object-center opacity-30"
+      />
+      <div class="absolute inset-0 bg-gradient-to-b from-[#07090d]/30 via-[#07090d]/70 to-[#07090d]"></div>
+    </div>
+
+    <section class="px-6 sm:px-8 pt-10 sm:pt-14 pb-16">
+      <div class="mx-auto max-w-6xl grid gap-10 lg:grid-cols-[1.05fr_1fr] items-center">
+        <div class="space-y-5">
+          <div class="inline-flex items-center gap-2.5">
+            <img
+              src="/images/logo-bear.jpg"
+              alt=""
+              width="28"
+              height="28"
+              decoding="async"
+              class="h-7 w-7 rounded-md bg-black object-cover ring-1 ring-white/15"
+            />
+            <span class="text-xs font-mono text-slate-400">
+              Rust WebAssembly · Local Only
+            </span>
+          </div>
+          <h1 class="text-3xl sm:text-4xl font-semibold tracking-tight leading-snug text-white max-w-lg">
+            Cryptographic and data tools that stay on your machine.
+          </h1>
+          <p class="text-[15px] leading-relaxed text-slate-300 max-w-md">
+            Encode, decode, and inspect text or multi-gigabyte files directly in your browser.
+            No servers, no accounts, and zero network access.
+          </p>
+          <div class="pt-1 flex flex-wrap items-center gap-3">
+            <a href="/main" class="btn-primary h-11 px-6 text-sm">
+              <span>Open Workbench</span>
+              <ArrowRight class="h-4 w-4" stroke-width={1.75} />
+            </a>
+            <a href="/playground" class="btn-glass h-11 px-6 text-sm">
+              <span>Live Playground</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="relative flex items-center justify-center">
+          <canvas
+            id="hero-number-sphere"
+            aria-label="Interactive 3D sphere of hexadecimal and binary numbers"
+            class="w-full max-w-[490px] aspect-square cursor-grab active:cursor-grabbing touch-none"
+          ></canvas>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section class="border-y border-white/[0.08] bg-[#07090d]">
+    <div class="mx-auto max-w-6xl px-6 sm:px-8">
+      <div class="flex flex-wrap items-center justify-between gap-3 py-4 border-b border-white/[0.07]">
+        <span class="text-xs font-medium text-slate-300">Interactive Pipeline</span>
+        <div class="flex flex-wrap items-center gap-1.5">
+          {(['base64', 'hex', 'binary', 'base58', 'base85', 'hexdump'] as const).map((opId) => {
+            const def = OPERATOR_DEFINITIONS.find((o) => o.id === opId)!;
+            return (
+              <button
+                type="button"
+                data-add-op={def.id}
+                class="rounded-full bg-white/[0.055] hover:bg-white/[0.11] border border-white/10 px-3 py-1 text-xs text-slate-300 hover:text-white transition-colors cursor-pointer"
+              >
+                + {def.name}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      <div class="grid lg:grid-cols-3 divide-y lg:divide-y-0 lg:divide-x divide-white/[0.07]">
+        <div class="py-5 lg:pr-6 flex flex-col min-h-[168px]">
+          <span class="text-[11px] font-medium text-slate-500 mb-2">Input</span>
+          <textarea
+            id="landing-input"
+            rows={4}
+            spellcheck="false"
+            placeholder="Type or paste text…"
+            class="flex-1 w-full resize-none bg-transparent font-mono text-[13px] text-slate-100 placeholder:text-slate-600 focus:outline-none fast-scroll"
+          ></textarea>
+        </div>
+
+        <div class="py-5 lg:px-6 flex flex-col min-h-[168px]">
+          <span class="text-[11px] font-medium text-slate-500 mb-3">Pipeline</span>
+          <div id="landing-blocks" class="flex flex-wrap items-center gap-2"></div>
+        </div>
+
+        <div class="py-5 lg:pl-6 flex flex-col min-h-[168px]">
+          <div class="flex items-center justify-between text-[11px] text-slate-500 mb-2">
+            <span class="font-medium">Output</span>
+            <span id="landing-meta" class="font-mono tabular-nums">Passthrough</span>
+          </div>
+          <pre
+            id="landing-output"
+            class="flex-1 font-mono text-[13px] text-slate-100 whitespace-pre-wrap break-all fast-scroll"
+          ></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="offscreen-section relative isolate px-6 sm:px-8 py-20 overflow-hidden">
+    <img
+      src="/images/scenic-ocean.jpg"
+      alt="Misty ocean horizon at dawn"
+      loading="lazy"
+      decoding="async"
+      class="pointer-events-none select-none absolute inset-0 -z-10 h-full w-full object-cover opacity-25"
+    />
+    <div class="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-[#07090d] via-[#07090d]/65 to-[#07090d]"></div>
+
+    <div class="mx-auto max-w-6xl grid gap-10 sm:grid-cols-3">
+      <div class="space-y-2">
+        <h2 class="text-sm font-medium text-white">Offline by default</h2>
+        <p class="text-sm leading-relaxed text-slate-400">
+          Strict HTTP headers (<code class="font-mono text-xs text-slate-200">connect-src 'none'</code>) tell your browser to block every outgoing connection.
+        </p>
+      </div>
+
+      <div class="space-y-2">
+        <h2 class="text-sm font-medium text-white">Up to 8 GB local files</h2>
+        <p class="text-sm leading-relaxed text-slate-400">
+          Stream large text files, folders, and <code class="font-mono text-xs text-slate-200">.zip</code> archives through a 1 GB Rust WASM window in OPFS.
+        </p>
+      </div>
+
+      <div class="space-y-2">
+        <h2 class="text-sm font-medium text-white">Portable assemblies</h2>
+        <p class="text-sm leading-relaxed text-slate-400">
+          Wire live flows in the Playground, export as <code class="font-mono text-xs text-slate-200">.json</code> or <code class="font-mono text-xs text-slate-200">.toml</code>, and verify SHA-256 checksums.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <script src="../scripts/pages.ts"></script>
+</BaseLayout>

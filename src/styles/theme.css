@@ -1,0 +1,122 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "Gemini", "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-color: #07090d;
+    color: #f1f5f9;
+  }
+
+  body {
+    @apply min-h-screen overflow-x-hidden bg-[#07090d] text-slate-100;
+  }
+}
+
+@utility offscreen-section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 340px;
+}
+
+@utility glass-bar {
+  background-color: rgba(12, 15, 22, 0.90);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow: 0 1px 0 0 rgba(255, 255, 255, 0.12) inset, 0 12px 32px -12px rgba(0, 0, 0, 0.7);
+  contain: layout style;
+}
+
+@utility glass-popover {
+  background: linear-gradient(170deg, rgba(20, 25, 34, 0.94) 0%, rgba(11, 14, 20, 0.94) 100%);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  box-shadow: 0 1px 0 0 rgba(255, 255, 255, 0.15) inset, 0 20px 44px -16px rgba(0, 0, 0, 0.78);
+}
+
+@utility glass-node {
+  background: linear-gradient(170deg, rgba(20, 25, 34, 0.92) 0%, rgba(12, 15, 22, 0.92) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 1px 0 0 rgba(255, 255, 255, 0.13) inset, 0 16px 36px -16px rgba(0, 0, 0, 0.72);
+}
+
+@utility spatial-grid {
+  background-color: #07090d;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+@utility fast-scroll {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+@utility btn-primary {
+  @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full bg-slate-100 hover:bg-white text-slate-950 border border-white font-medium select-none cursor-pointer transition-[transform,background-color] duration-150 active:scale-[0.97];
+}
+
+@utility btn-glass {
+  @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full bg-white/[0.08] hover:bg-white/[0.13] text-slate-100 border border-white/15 font-medium select-none cursor-pointer transition-[transform,background-color] duration-150 active:scale-[0.97];
+}
+
+.lg-switch {
+  @apply relative inline-grid grid-cols-2 items-center p-0.5 rounded-full bg-white/[0.055] border border-white/10 cursor-grab active:cursor-grabbing select-none touch-none;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.lg-switch-thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: calc(50% - 2px);
+  height: calc(100% - 4px);
+  border-radius: 9999px;
+  pointer-events: none;
+  will-change: transform;
+  transform-origin: center center;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.13) 100%);
+  border: 0.5px solid rgba(255, 255, 255, 0.42);
+  box-shadow: 0 1px 0.5px rgba(255, 255, 255, 0.65) inset, 0 2px 5px rgba(0, 0, 0, 0.45);
+  transition: background 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.lg-switch[data-holding="true"] .lg-switch-thumb {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.40) 0%, rgba(255, 255, 255, 0.18) 60%, rgba(255, 255, 255, 0.28) 100%);
+  border-color: rgba(255, 255, 255, 0.82);
+  box-shadow: 0 1.5px 1px rgba(255, 255, 255, 0.90) inset, 0 8px 18px rgba(0, 0, 0, 0.65), 0 0 10px rgba(255, 255, 255, 0.16);
+  z-index: 20;
+}
+
+.lg-switch-label {
+  @apply relative z-10 text-center text-[11px] font-medium leading-none pointer-events-none transition-colors duration-150;
+}
+
+.dropzone-active {
+  background-color: rgba(255, 255, 255, 0.05) !important;
+  border-color: rgba(255, 255, 255, 0.32) !important;
+}
+
+@keyframes assembly-pulse {
+  from { stroke-dashoffset: 20; }
+  to { stroke-dashoffset: 0; }
+}
+
+.wire-flowing {
+  stroke-dasharray: 5 5;
+  animation: assembly-pulse 0.65s linear infinite;
+}
+
+.fast-scroll::-webkit-scrollbar { width: 5px; height: 5px; }
+.fast-scroll::-webkit-scrollbar-track { background: transparent; }
+.fast-scroll::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.14); border-radius: 999px; }
+.fast-scroll::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.26); }

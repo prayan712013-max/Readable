@@ -1,0 +1,19 @@
+# Local project-only toolchains (Node, Rust, wasm-pack, caches)
+.toolchains/
+
+# Node / Astro build artifacts
+node_modules/
+dist/
+.astro/
+npm-debug.log*
+
+# Rust build artifacts
+src-wasm/target/
+src-wasm/pkg/
+
+# OS & editor files
+.DS_Store
+*.swp
+*.swo
+.env
+.env.*

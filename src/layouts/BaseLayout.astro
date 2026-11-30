@@ -1,0 +1,141 @@
+---
+import '@/styles/theme.css';
+
+export interface Props {
+  title: string;
+  description?: string;
+  compactNav?: boolean;
+  hideFooter?: boolean;
+}
+
+const {
+  title,
+  description = 'Client-side cryptographic and encoding workbench built with Rust WebAssembly and OPFS.',
+  compactNav = false,
+  hideFooter = false,
+} = Astro.props;
+
+const currentPath = Astro.url.pathname;
+
+const navLinks = [
+  { href: '/main', label: 'Workbench' },
+  { href: '/playground', label: 'Playground' },
+  { href: '/docs', label: 'Guide' },
+  { href: '/pricing', label: 'Open Source' },
+] as const;
+
+function isActive(href: string): boolean {
+  return href === '/' ? currentPath === '/' : currentPath === href || currentPath.startsWith(`${href}/`);
+}
+---
+
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#07090d" />
+    <link rel="icon" type="image/jpeg" href="/images/logo-bear.jpg" />
+    <title>{title}</title>
+  </head>
+  <body class="min-h-screen flex flex-col selection:bg-white/20 selection:text-white">
+    <header
+      class:list={[
+        'sticky top-0 z-50 w-full',
+        compactNav
+          ? 'border-b border-white/[0.07] bg-[#07090d] px-4 h-11 flex items-center'
+          : 'px-4 sm:px-8 pt-3.5',
+      ]}
+    >
+      <nav
+        aria-label="Primary"
+        class:list={[
+          'flex items-center justify-between gap-4 w-full',
+          compactNav ? 'max-w-none' : 'mx-auto max-w-6xl h-11.5 rounded-full glass-bar px-4 sm:px-5',
+        ]}
+      >
+        <a
+          href="/"
+          class="inline-flex items-center gap-2.5 text-sm font-medium text-white hover:opacity-80 transition-opacity"
+        >
+          <img
+            src="/images/logo-bear.jpg"
+            alt="Readable bear logo"
+            width="26"
+            height="26"
+            decoding="async"
+            class="h-6.5 w-6.5 rounded-md bg-black object-cover ring-1 ring-white/15"
+          />
+          <span>Readable</span>
+        </a>
+
+        <div class="flex items-center gap-1">
+          {navLinks.map((link) => {
+            const active = isActive(link.href);
+            return (
+              <a
+                href={link.href}
+                aria-current={active ? 'page' : undefined}
+                class:list={[
+                  'rounded-full px-3 py-1 text-[13px] transition-colors duration-150',
+                  active ? 'bg-white/[0.11] text-white font-medium' : 'text-slate-400 hover:text-white',
+                ]}
+              >
+                {link.label}
+              </a>
+            );
+          })}
+        </div>
+
+        <a
+          href="https://github.com/prayan712013-max/Readable"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hidden sm:inline-block text-[13px] text-slate-400 hover:text-white transition-colors"
+        >
+          GitHub ↗
+        </a>
+      </nav>
+    </header>
+
+    <main class="flex-1 flex flex-col">
+      <slot />
+    </main>
+
+    {!hideFooter && (
+      <footer class="mt-20 border-t border-white/[0.07] px-6 sm:px-8 py-9">
+        <div class="mx-auto max-w-6xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-slate-500">
+          <div class="flex items-center gap-3">
+            <img
+              src="/images/logo-bear.jpg"
+              alt="Readable bear logo"
+              width="20"
+              height="20"
+              loading="lazy"
+              decoding="async"
+              class="h-5 w-5 rounded bg-black object-cover ring-1 ring-white/15"
+            />
+            <span class="text-slate-300 font-medium">Readable</span>
+            <span>Apache 2.0</span>
+            <span class="font-mono text-[11px]">connect-src 'none'</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-6">
+            <a href="/main" class="hover:text-white transition-colors">Workbench</a>
+            <a href="/playground" class="hover:text-white transition-colors">Playground</a>
+            <a href="/docs" class="hover:text-white transition-colors">Guide</a>
+            <a href="/pricing" class="hover:text-white transition-colors">Verification</a>
+            <a
+              href="https://github.com/prayan712013-max/Readable"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="hover:text-white transition-colors"
+            >
+              GitHub
+            </a>
+          </div>
+        </div>
+      </footer>
+    )}
+  </body>
+</html>
